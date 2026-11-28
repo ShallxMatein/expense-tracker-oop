@@ -29,11 +29,3 @@ class Income(Transaction):
 class Expense(Transaction):
     def get_impact(self):
         return -self.amount
-
-if __name__ == "__main__":
-    gaji = Income(5000000, "Gaji", "Gaji bulanan")
-    makan = Expense(25000, "Makanan", "Nasi goreng")
-
-    print(gaji.get_impact())   # Harus mencetak: 5000000
-    print(makan.get_impact())  # Harus mencetak: -25000
-    print(makan.to_dict())     # Harus mencetak dictionary lengkap dengan tanggal
