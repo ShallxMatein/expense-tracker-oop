@@ -10,7 +10,8 @@ for i in saved_transactions:
     wallet.add_transaction(i)
 
 while True:
-    print("\n1. Tambah Pemasukan (Income)")
+    print("\n--- Selamat datang di project OOP keuangan Shallx ---")
+    print("1. Tambah Pemasukan (Income)")
     print("2. Tambah Pengeluaran (Expense)")
     print("3. Lihat Ringkasan Saldo")
     print("4. Lihat Semua Riwayat Transaksi")
@@ -20,7 +21,7 @@ while True:
     try:
         pilihan = int(input("\nMasukkan Pilihan: "))
     except:
-        print("Anda hanya bisa memasukkan input 1-6")
+        print("Input yang anda masukkan tidak valid!")
         continue
 
     if pilihan == 1:
@@ -30,23 +31,49 @@ while True:
             description = input("Masukkan keterangan: ")
             transaksi_baru = Income(amount, category, description)
             wallet.add_transaction(transaksi_baru)
-            storage.save_transactions(wallet._transactions)
+            storage.save_transactions(wallet.transactions)
             print("Pemasukkan berhasil dicatat dan disimpan!")
         except:
             print("Input yang anda masukkan tidak valid!")
             continue
     elif pilihan == 2:
         try:
-            amount = float(input("\nMasukkan nominal pemasukan: "))
+            amount = float(input("\nMasukkan nominal pengeluaran: "))
             category = input("Masukkan kategori (misal: Makanan, Jajan): ")
             description = input("Masukkan keterangan: ")
             transaksi_baru = Expense(amount, category, description)
             wallet.add_transaction(transaksi_baru)
-            storage.save_transactions(wallet._transactions)
+            storage.save_transactions(wallet.transactions)
             print("Pengeluaran berhasil dicatat dan disimpan!")
         except:
             print("Input yang anda masukkan tidak valid!")
     elif pilihan == 3:
-        print(f"\nTotal income anda adalah : {wallet.get_total_income()}")
-        print(f"\nTotal expense anda adalah : {wallet.get_total_expense()}")
-        print(f"\nSisa uang anda adalah : {wallet.get_balance()}")
+        print("\n--- Ringkasan saldo anda ---")
+        print(f"Total income anda adalah : {wallet.get_total_income():,.0f}")
+        print(f"Total expense anda adalah : {wallet.get_total_expense():,.0f}")
+        print(f"Sisa uang anda adalah : {wallet.get_balance():,.0f}")
+    elif pilihan == 4:
+        print("\n--- Daftar semua transaksi ---")
+        daftar_transaksi = wallet.transactions
+
+        if not daftar_transaksi:
+            print("\nBelum ada riayat transaksi!")
+        else:
+            print()
+            for a, b in enumerate(daftar_transaksi, start=1):
+                tipe = b.__class__.__name__
+                print(f"{a}. [{b.date}] ({tipe}) {b.category} - Rp{b.amount:,.0f} | {b.description}")
+    elif pilihan == 5:
+        cari = input("\nMasukkan kategori yang ingin dicari: ")
+        hasil = wallet.filter_by_category(cari)
+        
+        if not hasil:
+            print("Tidak ada transaksi pada kategori tersebut.")
+        else:
+            for i in hasil:
+                print(f"[{i.date}] {i.category} - Rp{i.amount:,.0f} ({i.description})")
+    elif pilihan == 6:
+        print("\nTerimakasih telah menggunakan system ini!")
+        break
+    else:
+        print("\nHanya tersedia pilihan 1-6")

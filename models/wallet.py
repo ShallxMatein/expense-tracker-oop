@@ -5,6 +5,10 @@ class Wallet:
         self.owner = owner
         self._transactions = []
 
+    @property
+    def transactions(self):
+        return list(self._transactions)
+
     def add_transaction(self, transaction: Transaction):
         if not isinstance(transaction, Transaction):
             raise TypeError("Data harus berupa objek Income atau Expense")
