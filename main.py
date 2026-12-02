@@ -90,7 +90,9 @@ while True:
             continue
 
         hasil = wallet.remove_transaction(hapus)
+        storage.save_transactions(wallet.transactions)
         if hasil:
+            daftar_transaksi = wallet.transactions
             print("\nTransaksi berhasih di hapus")
             print("\nBerikut adalah hasil daftar transaksi yang terbaru")
             print()
