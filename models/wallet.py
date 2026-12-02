@@ -49,3 +49,10 @@ class Wallet:
                 berubah = True
                 break
         return berubah
+
+    def get_category(self):
+        hasil = []
+        for i in self.transactions:
+            hasil.append(i.category)
+
+        return set(hasil)

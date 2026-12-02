@@ -13,11 +13,12 @@ while True:
     print("\n--- Selamat datang di project OOP keuangan Shallx ---")
     print("\n1. Tambah Pemasukan (Income)")
     print("2. Tambah Pengeluaran (Expense)")
-    print("3. Lihat Ringkasan Saldo")
-    print("4. Lihat Semua Riwayat Transaksi")
-    print("5. Filter Transakasi Berdasarkan Kategori")
-    print("6. Hapus transaksi")
-    print("7. Keluar")
+    print("3. Menampilkan semua kategori")
+    print("4. Lihat Ringkasan Saldo")
+    print("5. Lihat Semua Riwayat Transaksi")
+    print("6. Filter Transakasi Berdasarkan Kategori")
+    print("7. Hapus transaksi")
+    print("8. Keluar")
     
     try:
         pilihan = int(input("\nMasukkan Pilihan: "))
@@ -49,11 +50,15 @@ while True:
         except:
             print("Input yang anda masukkan tidak valid!")
     elif pilihan == 3:
+        print("\n--- Berikut adalah semua kategori yang ada ---")
+        for a, b in enumerate(wallet.get_category(), start=1):
+            print(f"{a}. {b}")
+    elif pilihan == 4:
         print("\n--- Ringkasan saldo anda ---")
         print(f"Total income anda adalah : {wallet.get_total_income():,.0f}")
         print(f"Total expense anda adalah : {wallet.get_total_expense():,.0f}")
         print(f"Sisa uang anda adalah : {wallet.get_balance():,.0f}")
-    elif pilihan == 4:
+    elif pilihan == 5:
         print("\n--- Daftar semua transaksi ---")
         daftar_transaksi = wallet.transactions
 
@@ -64,7 +69,7 @@ while True:
             for a, b in enumerate(daftar_transaksi, start=1):
                 tipe = b.__class__.__name__
                 print(f"{a}. [{b.date}] ({tipe}) {b.category} - Rp{b.amount:,.0f} | {b.description}")
-    elif pilihan == 5:
+    elif pilihan == 6:
         cari = input("\nMasukkan kategori yang ingin dicari: ")
         hasil = wallet.filter_by_category(cari)
         
@@ -73,7 +78,7 @@ while True:
         else:
             for i in hasil:
                 print(f"[{i.date}] {i.category} - Rp{i.amount:,.0f} ({i.description})")
-    elif pilihan == 6:
+    elif pilihan == 7:
         daftar_transaksi = wallet.transactions
         if not daftar_transaksi:
             print("\nBelum ada riwayat transaksi!")
@@ -103,8 +108,8 @@ while True:
         else:
             print("\nTranksaksi tidak berhasil dihapus, masukkan angka yang sesuai!")
 
-    elif pilihan == 7:
+    elif pilihan == 8:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
     else:
-        print("\nHanya tersedia pilihan 1-7")
+        print("\nHanya tersedia pilihan 1-8")
