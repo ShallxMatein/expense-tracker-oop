@@ -78,8 +78,9 @@ while True:
         if not daftar_transaksi:
             print("\nBelum ada riwayat transaksi!")
         else:
+            print("\n--- Daftar semua transaksi ---")
             print()
-            for a, b in enumerate(daftar_transaksi):
+            for a, b in enumerate(daftar_transaksi, start=1):
                 tipe = b.__class__.__name__
                 print(f"{a}. [{b.date}] ({tipe}) {b.category} - Rp{b.amount:,.0f} | {b.description}")
         
@@ -89,21 +90,21 @@ while True:
             print("Input hanya harus berupa angka dari nomor transaksi yang ingin dihapus!")
             continue
 
-        hasil = wallet.remove_transaction(hapus)
+        hasil = wallet.remove_transaction(hapus - 1)
         storage.save_transactions(wallet.transactions)
         if hasil:
             daftar_transaksi = wallet.transactions
-            print("\nTransaksi berhasih di hapus")
-            print("\nBerikut adalah hasil daftar transaksi yang terbaru")
+            print("Transaksi berhasih di hapus")
+            print("\n--- Daftar semua transaksi ---")
             print()
-            for a, b in enumerate(daftar_transaksi):
+            for a, b in enumerate(daftar_transaksi, start=1):
                 tipe = b.__class__.__name__
                 print(f"{a}. [{b.date}] ({tipe}) {b.category} - Rp{b.amount:,.0f} | {b.description}")
         else:
-            print("\nTranksaksi tidak berhasil dihapus")
+            print("\nTranksaksi tidak berhasil dihapus, masukkan angka yang sesuai!")
 
     elif pilihan == 7:
-        print("\nTerimakasih telah menggunakan system ini!")
+        print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
     else:
         print("\nHanya tersedia pilihan 1-7")
