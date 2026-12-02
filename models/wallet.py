@@ -40,3 +40,12 @@ class Wallet:
             if i.category.lower() == category.lower():
                 hasil.append(i)
         return hasil
+
+    def remove_transaction(self, index):
+        berubah = False
+        for angka, item in enumerate(self._transactions):
+            if angka == index:
+                self._transactions.remove(item)
+                berubah = True
+                break
+        return berubah

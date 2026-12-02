@@ -11,12 +11,13 @@ for i in saved_transactions:
 
 while True:
     print("\n--- Selamat datang di project OOP keuangan Shallx ---")
-    print("1. Tambah Pemasukan (Income)")
+    print("\n1. Tambah Pemasukan (Income)")
     print("2. Tambah Pengeluaran (Expense)")
     print("3. Lihat Ringkasan Saldo")
     print("4. Lihat Semua Riwayat Transaksi")
     print("5. Filter Transakasi Berdasarkan Kategori")
-    print("6. Keluar")
+    print("6. Hapus transaksi")
+    print("7. Keluar")
     
     try:
         pilihan = int(input("\nMasukkan Pilihan: "))
@@ -57,7 +58,7 @@ while True:
         daftar_transaksi = wallet.transactions
 
         if not daftar_transaksi:
-            print("\nBelum ada riayat transaksi!")
+            print("\nBelum ada riwayat transaksi!")
         else:
             print()
             for a, b in enumerate(daftar_transaksi, start=1):
@@ -73,7 +74,34 @@ while True:
             for i in hasil:
                 print(f"[{i.date}] {i.category} - Rp{i.amount:,.0f} ({i.description})")
     elif pilihan == 6:
+        daftar_transaksi = wallet.transactions
+        if not daftar_transaksi:
+            print("\nBelum ada riwayat transaksi!")
+        else:
+            print()
+            for a, b in enumerate(daftar_transaksi):
+                tipe = b.__class__.__name__
+                print(f"{a}. [{b.date}] ({tipe}) {b.category} - Rp{b.amount:,.0f} | {b.description}")
+        
+        try:
+            hapus = int(input("\nMasukkan nomor yang ingin dihapus: "))
+        except:
+            print("Input hanya harus berupa angka dari nomor transaksi yang ingin dihapus!")
+            continue
+
+        hasil = wallet.remove_transaction(hapus)
+        if hasil:
+            print("\nTransaksi berhasih di hapus")
+            print("\nBerikut adalah hasil daftar transaksi yang terbaru")
+            print()
+            for a, b in enumerate(daftar_transaksi):
+                tipe = b.__class__.__name__
+                print(f"{a}. [{b.date}] ({tipe}) {b.category} - Rp{b.amount:,.0f} | {b.description}")
+        else:
+            print("\nTranksaksi tidak berhasil dihapus")
+
+    elif pilihan == 7:
         print("\nTerimakasih telah menggunakan system ini!")
         break
     else:
-        print("\nHanya tersedia pilihan 1-6")
+        print("\nHanya tersedia pilihan 1-7")
