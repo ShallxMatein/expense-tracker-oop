@@ -28,10 +28,10 @@ class TestJSONHandler(unittest.TestCase):
         self.assertIsInstance(hasil_muat[0], Income)
         self.assertIsInstance(hasil_muat[1], Expense)
         self.assertEqual(hasil_muat[0].amount, 500000)
-        self.assertEqual(hasil_muat[1].amount, 25000)
+        self.assertEqual(hasil_muat[1].amount, 10000)
         self.assertEqual(hasil_muat[0].date, data_asli[0].date)
 
-    def test_overwrite_updated_transacntions(self):
+    def test_overwrite_updated_transactions(self):
         data_awal = [
             Income(1000000, "Bulanan", "Bulanan"),
             Expense(10000, "Minuman", "Cappucino")
@@ -40,7 +40,7 @@ class TestJSONHandler(unittest.TestCase):
         self.handler.save_transactions([data_awal[0]])
         hasil_muat = self.handler.load_transactions()
         self.assertEqual(len(hasil_muat), 1)
-        self.assertEqual(hasil_muat[0].category, "Bonus")
+        self.assertEqual(hasil_muat[0].category, "Bulanan")
 
     def test_corrupted_json_file(self):
         with open(self.test_filepath, mode="w", encoding="utf-8") as file:
