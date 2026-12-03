@@ -111,9 +111,9 @@ while True:
 
     elif pilihan == 8:
         hasil = wallet.get_expense_percentage()
-        print("--- Berikut adalah semua presentase dari pengeluaran kamu berdasarkan kategori---")
+        print("\n--- Berikut adalah semua presentase dari pengeluaran kamu berdasarkan kategori---")
         for a, i in enumerate(hasil, start=1):
-            print(f"{a}. {i[0]} | Total: Rp{i[1]} | Presentase: {i[2]:.2f}")
+            print(f"{a}. {i[0]} | Total: Rp{i[1]} | Presentase: {i[2]:.1f}")
     elif pilihan == 9:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
