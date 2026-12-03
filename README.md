@@ -67,6 +67,6 @@ expense-tracker-oop/
 ## Rencana Pengembangan Selanjutnya
 
 * [x] Menambahkan fitur hapus dan edit transaksi berdasarkan nomor urut.
-* [ ] Menambahkan ringkasan persentase pengeluaran terbesar per kategori.
+* [x] Menambahkan ringkasan persentase pengeluaran terbesar per kategori.
 * [ ] Menulis *unit test* menggunakan modul bawaan `unittest`.
 * [ ] Menambahkan fitur ekspor laporan keuangan ke format `.csv`.
