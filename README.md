@@ -37,6 +37,10 @@ expense-tracker-oop/
 │   └── json_handler.py   # Class JSONHandler untuk simpan & muat data JSON
 ├── data/
 │   └── transactions.json # File penyimpanan data (otomatis dibuat saat aplikasi jalan)
+├── tests/
+│   ├── __init__.py
+│   ├── test_wallet.py          # Menguji logika Transaction & Wallet
+│   └── test_json_handler.py    # Menguji proses baca/tulis storage JSONHandler
 ├── main.py               # Entry point & menu interaktif CLI
 ├── .gitignore            # Daftar file/folder yang diabaikan Git
 └── README.md             # Dokumentasi proyek
