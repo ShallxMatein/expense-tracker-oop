@@ -29,7 +29,7 @@ while True:
     if pilihan == 1:
         try:
             amount = float(input("\nMasukkan nominal pemasukan: "))
-            category = input("Masukkan kategori (misal: Gaji, Bonus): ")
+            category = input("Masukkan kategori (misal: Gaji, Bonus): ").capitalize()
             description = input("Masukkan keterangan: ")
             transaksi_baru = Income(amount, category, description)
             wallet.add_transaction(transaksi_baru)
@@ -41,7 +41,7 @@ while True:
     elif pilihan == 2:
         try:
             amount = float(input("\nMasukkan nominal pengeluaran: "))
-            category = input("Masukkan kategori (misal: Makanan, Jajan): ")
+            category = input("Masukkan kategori (misal: Makanan, Jajan): ").capitalize()
             description = input("Masukkan keterangan: ")
             transaksi_baru = Expense(amount, category, description)
             wallet.add_transaction(transaksi_baru)
@@ -111,5 +111,7 @@ while True:
     elif pilihan == 8:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
+    elif pilihan == 9:
+        print(wallet.get_expense_percentage())
     else:
         print("\nHanya tersedia pilihan 1-8")

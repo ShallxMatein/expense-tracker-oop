@@ -56,3 +56,25 @@ class Wallet:
             hasil.append(i.category)
 
         return set(hasil)
+
+    def get_expense_percentage(self):
+        hasil = []
+        total_expense = self.get_total_expense()
+        if total_expense == 0:
+            return hasil
+
+        category_totals = {}
+        for i in self._transactions:
+            if isinstance(i, Expense):
+                kategori = i.category.strip()
+                if kategori in category_totals:
+                    category_totals[kategori] += i.amount
+                else:
+                    category_totals[kategori] = i.amount
+
+        sorted_categories = sorted(category_totals.items(), key=lambda item: item[1], reverse=True)
+        for key, value in sorted_categories:
+            perhitungan = (value / total_expense) * 100
+            hasil.append((key, value, perhitungan))
+        
+        return hasil
