@@ -41,7 +41,10 @@ while True:
             continue
     elif pilihan == 2:
         try:
+            uang_sekarang = wallet.get_balance()
             amount = float(input("\nMasukkan nominal pengeluaran: "))
+            if amount > uang_sekarang:
+                raise ValueError
             category = input("Masukkan kategori (misal: Makanan, Jajan): ").capitalize()
             description = input("Masukkan keterangan: ")
             transaksi_baru = Expense(amount, category, description)
@@ -49,7 +52,7 @@ while True:
             storage.save_transactions(wallet.transactions)
             print("Pengeluaran berhasil dicatat dan disimpan!")
         except:
-            print("Input yang anda masukkan tidak valid!")
+            print("Anda harus memasukkan nominal, dan tidak boleh melebihi saldo anda sekarang")
     elif pilihan == 3:
         print("\n--- Berikut adalah semua kategori yang ada ---")
         for a, b in enumerate(wallet.get_category(), start=1):
