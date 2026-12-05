@@ -54,6 +54,26 @@ class TestWallet(unittest.TestCase):
         self.assertEqual(summary[1][0], "Transport")
         self.assertAlmostEqual(summary[1][2], 25.0)
 
+    def test_filter_and_summary_by_month(self):
+            """7. Memastikan filter bulan dan ringkasan bulanan hanya menghitung periode yang dipilih."""
+            trx_des_1 = Income(500000, "Gaji", "Gaji Desember")
+            trx_des_1.date = "2026-12-01 08:00:00"
+
+            trx_des_2 = Expense(50000, "Makan", "Makan siang Desember")
+            trx_des_2.date = "2026-12-05 12:30:00"
+
+            trx_nov = Expense(100000, "Belanja", "Belanja November")
+            trx_nov.date = "2026-11-20 15:00:00"
+
+            self.wallet.add_transaction(trx_des_1)
+            self.wallet.add_transaction(trx_des_2)
+            self.wallet.add_transaction(trx_nov)
+
+            ringkasan_des = self.wallet.get_monthly_summary(2026, 12)
+            self.assertEqual(len(ringkasan_des["transactions"]), 2)
+            self.assertEqual(ringkasan_des["income"], 500000.0)
+            self.assertEqual(ringkasan_des["expense"], 50000.0)
+            self.assertEqual(ringkasan_des["balance"], 450000.0)
 
 if __name__ == "__main__":
     unittest.main()
