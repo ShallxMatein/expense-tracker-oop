@@ -78,3 +78,7 @@ class Wallet:
             hasil.append((key, value, perhitungan))
         
         return hasil
+
+    def filter_by_year_and_month(self, year, month):
+        prefix = f"{year:04d}-{month:02d}"
+        return [t for t in self._transactions if t.date.startswith(prefix)]
