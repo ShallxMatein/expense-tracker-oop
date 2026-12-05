@@ -22,6 +22,10 @@ class Transaction:
             "date": self.date
         }
 
+    def __str__(self) -> str:
+        tanda = "+" if self.get_impact() > 0 else "-"
+        return f"[{self.date}] {self.category}: {tanda}Rp{self.amount:,.2f} ({self.description})"
+
 class Income(Transaction):
     def get_impact(self):
         return self.amount
