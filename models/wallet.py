@@ -82,3 +82,20 @@ class Wallet:
     def filter_by_year_and_month(self, year, month):
         prefix = f"{year:04d}-{month:02d}"
         return [t for t in self._transactions if t.date.startswith(prefix)]
+
+    def get_monthly_summary(self, year: int, month: int) -> dict:
+        transaksi_bulan_ini = self.filter_by_year_and_month(year, month)
+
+        total_income = sum(
+            t.amount for t in transaksi_bulan_ini if t.get_impact() > 0
+        )
+        total_expense = sum(
+            t.amount for t in transaksi_bulan_ini if t.get_impact() < 0
+        )
+
+        return {
+            "transactions": transaksi_bulan_ini,
+            "income": float(total_income),
+            "expense": float(total_expense),
+            "balance": float(total_income - total_expense),
+        }

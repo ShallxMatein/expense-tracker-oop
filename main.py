@@ -125,6 +125,9 @@ while True:
         except:
             print("\nInput yang dimasukkan harus berupa angka, contoh: 2026 (tahun), 3 (bulan)")
             continue
+
+        hasilnya = wallet.get_monthly_summary(tahun, bulan)
+        print(hasilnya)
     elif pilihan == 10:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
