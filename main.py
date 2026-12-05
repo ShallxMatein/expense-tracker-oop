@@ -19,7 +19,7 @@ while True:
     print("6. Filter Transakasi Berdasarkan Kategori")
     print("7. Hapus transaksi")
     print("8. Lihat presentasi pengeluaran (berdasarkan kategori)")
-    print("9. Filter berdasarkan bulan atau tahun")
+    print("9. Filter berdasarkan tahun dan bulan")
     print("10. Keluar")
     
     try:
@@ -119,18 +119,12 @@ while True:
         for a, i in enumerate(hasil, start=1):
             print(f"{a}. {i[0]} | Total: Rp{i[1]} | Presentase: {i[2]:.1f}")
     elif pilihan == 9:
-        filter_nya = input("Filter berdasarkan (bulan/tahun): ").lower()
-        if filter_nya == "bulan":
-            try:
-                bulan = int(input("\nBulan berapa yang ingin anda tampilakn (1-12): "))
-            except:
-                print("\nInput hanya berupa angka")
-                continue
-        elif filter_nya == "tahun":
-            try:
-                tahun = int(input("\nTahun berapa yang ingin anda tampilkan (contoh: 2026): "))
-            except:
-                print("\nInput hanya berupa angka dari tahun, contoh: 2026")
+        try:
+            tahun = int(input("\nMasukkan angka tahun (contoh: 2026): "))
+            bulan = int(input("\nMasukkan angka bulan (contoh: 3): "))
+        except:
+            print("\nInput yang dimasukkan harus berupa angka, contoh: 2026 (tahun), 3 (bulan)")
+            continue
     elif pilihan == 10:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
