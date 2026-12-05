@@ -120,14 +120,28 @@ while True:
             print(f"{a}. {i[0]} | Total: Rp{i[1]} | Presentase: {i[2]:.1f}")
     elif pilihan == 9:
         try:
-            tahun = int(input("\nMasukkan angka tahun (contoh: 2026): "))
-            bulan = int(input("\nMasukkan angka bulan (contoh: 3): "))
-        except:
-            print("\nInput yang dimasukkan harus berupa angka, contoh: 2026 (tahun), 3 (bulan)")
-            continue
+            tahun = int(input("Masukkan Tahun (contoh: 2026): "))
+            bulan = int(input("Masukkan Bulan (1-12): "))
+            if not (1 <= bulan <= 12):
+                print("Bulan harus antara 1 sampai 12.")
+                continue
 
-        hasilnya = wallet.get_monthly_summary(tahun, bulan)
-        print(hasilnya)
+            ringkasan = wallet.get_monthly_summary(tahun, bulan)
+            daftar = ringkasan["transactions"]
+
+            print(f"\nPeriode: {tahun:04d}-{bulan:02d} ({len(daftar)} transaksi)")
+            print(f"Total Pemasukan  : Rp{ringkasan['income']:,.2f}")
+            print(f"Total Pengeluaran: Rp{ringkasan['expense']:,.2f}")
+            print(f"Selisih Bersih   : Rp{ringkasan['balance']:,.2f}")
+            print("-" * 40)
+
+            if not daftar:
+                print("Tidak ada transaksi pada periode ini.")
+            else:
+                for idx, trx in enumerate(daftar, start=1):
+                    print(f"{idx}. {trx}")
+        except:
+            print("Input tidak valid! Masukkan angka untuk tahun dan bulan.")
     elif pilihan == 10:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
