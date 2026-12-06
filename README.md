@@ -35,14 +35,14 @@ expense-tracker-oop/
 ├── storage/
 │   ├── __init__.py
 │   ├── json_handler.py   # Class JSONHandler untuk simpan & muat data JSON
-│   └── csv_exporter.py      <-- File baru untuk ekspor CSV
+│   └── csv_exporter.py   # File baru untuk ekspor CSV
 ├── data/
 │   └── transactions.json # File penyimpanan data (otomatis dibuat saat aplikasi jalan)
 ├── tests/
 │   ├── __init__.py
 │   ├── test_wallet.py          # Menguji logika Transaction & Wallet
 │   ├── test_json_handler.py    # Menguji proses baca/tulis storage JSONHandler
-│   └── test_csv_exporter.py <-- Unit test baru untuk CSVExporter
+│   └── test_csv_exporter.py    # Unit test baru untuk CSVExporter
 ├── main.py               # Entry point & menu interaktif CLI
 ├── .gitignore            # Daftar file/folder yang diabaikan Git
 └── README.md             # Dokumentasi proyek
