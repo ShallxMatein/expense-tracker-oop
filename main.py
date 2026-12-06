@@ -1,10 +1,12 @@
 from models.transaction import Income, Expense
 from models.wallet import Wallet
 from storage.json_handler import JSONHandler
+from storage.csv_exporter import CSVExporter
 
 storage = JSONHandler("data/transactions.json")
 wallet = Wallet("Ifhul")
 saved_transactions = storage.load_transactions()
+csv_exporter = CSVExporter()
 
 for i in saved_transactions:
     wallet.add_transaction(i)
@@ -20,7 +22,8 @@ while True:
     print("7. Hapus transaksi")
     print("8. Lihat presentasi pengeluaran (berdasarkan kategori)")
     print("9. Filter berdasarkan tahun dan bulan")
-    print("10. Keluar")
+    print("10. Export laporan ke CSV")
+    print("11. Keluar")
     
     try:
         pilihan = int(input("\nMasukkan Pilihan: "))
@@ -143,7 +146,34 @@ while True:
         except:
             print("Input tidak valid! Masukkan angka untuk tahun dan bulan.")
     elif pilihan == 10:
+            print("\n--- EKSPOR LAPORAN KE CSV ---")
+            print("1. Ekspor semua transaksi")
+            print("2. Ekspor transaksi bulan tertentu")
+            sub_pilihan = input("Pilih cakupan data (1/2): ").strip()
+
+            try:
+                if sub_pilihan == "1":
+                    data_ekspor = wallet.transactions
+                    nama_file = "semua_transaksi.csv"
+                elif sub_pilihan == "2":
+                    tahun = int(input("Masukkan Tahun (contoh: 2026): "))
+                    bulan = int(input("Masukkan Bulan (1-12): "))
+                    if not (1 <= bulan <= 12):
+                        print("Bulan harus antara 1 sampai 12.")
+                        continue
+                    data_ekspor = wallet.filter_by_month(tahun, bulan)
+                    nama_file = f"laporan_{tahun:04d}_{bulan:02d}.csv"
+                else:
+                    print("Pilihan tidak valid.")
+                    continue
+
+                hasil_path = csv_exporter.export_transactions(data_ekspor, nama_file)
+                print(f"Berhasil! Laporan tersimpan di: {hasil_path}")
+
+            except ValueError as e:
+                print(f"Gagal mengekspor: {e}")
+    elif pilihan == 11:
         print("\n--- Terimakasih telah menggunakan system ini! ---")
         break
     else:
-        print("\nHanya tersedia pilihan 1-10")
+        print("\nHanya tersedia pilihan 1-11")
