@@ -1,51 +1,59 @@
-# Expense Tracker CLI (OOP Python)
+# Expense Tracker CLI
 
-Aplikasi pencatat keuangan pribadi berbasis terminal (*Command Line Interface*) yang dibangun menggunakan bahasa pemrograman **Python** dengan pendekatan **Object-Oriented Programming (OOP)** dan penyimpanan data lokal berformat **JSON**.
+![Python Unit Tests](https://github.com/USERNAME_GITHUB_ANDA/expense-tracker-oop/actions/workflows/tests.yml/badge.svg)
 
-Proyek ini dibuat untuk mempraktikkan perancangan kode modular yang rapi serta penerapan empat pilar utama OOP dalam kasus nyata.
+Aplikasi pencatat keuangan pribadi berbasis Command Line Interface (CLI) yang dibangun menggunakan Python dengan pendekatan **Object-Oriented Programming (OOP)** modular, persistensi data JSON, pelaporan bulanan, ekspor laporan ke CSV, dan pengujian otomatis (`unittest`).
 
 ---
 
 ## Fitur Utama
 
-* **Pencatatan Pemasukan & Pengeluaran:** Mencatat transaksi masuk (`Income`) dan keluar (`Expense`) beserta nominal, kategori, deskripsi, dan stempel waktu otomatis.
-* **Kalkulasi Saldo Otomatis:** Menghitung total pemasukan, total pengeluaran, dan sisa saldo bersih secara otomatis.
-* **Filter Kategori:** Menyaring dan menampilkan riwayat transaksi berdasarkan kategori tertentu (tidak sensitif huruf besar/kecil).
-* **Penyimpanan Permanen (JSON Persistence):** Riwayat transaksi otomatis disimpan ke file `data/transactions.json` dan dimuat kembali saat aplikasi dijalankan ulang.
+- **Manajemen Transaksi Pemasukan & Pengeluaran:** Mencatat setiap transaksi lengkap dengan tanggal otomatis, kategori, nominal tervalidasi, dan deskripsi.
+- **Ringkasan Saldo & Statistik Kategori:** Menghitung total pemasukan, total pengeluaran, saldo bersih, serta persentase pengeluaran per kategori yang diurutkan dari terbesar.
+- **Filter Transaksi & Laporan Bulanan:** Menyaring riwayat transaksi berdasarkan kategori (*case-insensitive*) maupun periode tahun dan bulan tertentu (`YYYY-MM`).
+- **Penyimpanan Persisten (JSON):** Menyimpan dan memuat ulang riwayat transaksi secara otomatis menggunakan serialisasi JSON yang tahan terhadap file hilang atau rusak.
+- **Ekspor Laporan ke CSV:** Mengekspor seluruh transaksi atau transaksi pada bulan tertentu ke format `.csv` yang kompatibel dengan Microsoft Excel dan Google Sheets.
+- **Automated Unit Testing & CI:** Dilengkapi suite pengujian unit (`unittest`) yang dijalankan otomatis melalui GitHub Actions pada setiap `push` dan `pull_request`.
 
 ---
 
-## Penerapan Konsep OOP
+## Arsitektur & Penerapan Konsep OOP
 
-* **Encapsulation:** Mengelola atribut transaksi dan daftar riwayat di dalam class dengan perlindungan akses menggunakan konvensi `_transactions` dan `@property`.
-* **Inheritance:** Class `Income` dan `Expense` mewarisi struktur dasar serta validasi nominal dari class induk `Transaction`.
-* **Polymorphism:** Method `get_impact()` di-*override* pada masing-masing subclass sehingga `Income` mengembalikan nilai positif dan `Expense` mengembalikan nilai negatif saat perhitungan saldo.
-* **Composition:** Class `Wallet` menampung dan mengelola kumpulan objek `Transaction`.
+Proyek ini dirancang dengan memisahkan tanggung jawab (*Separation of Concerns*) ke dalam paket-paket terstruktur:
+
+- **Encapsulation (`models/transaction.py`):** Atribut transaksi dilindungi dengan validasi pada constructor dan property untuk mencegah nominal nol atau negatif.
+- **Inheritance & Polymorphism (`models/transaction.py`):** Class `Income` dan `Expense` mewarisi parent class `Transaction` serta meng-override method `get_impact()` untuk menentukan dampak positif atau negatif terhadap saldo.
+- **Composition (`models/wallet.py`):** Class `Wallet` mengelola kumpulan objek `Transaction` dan menyediakan agregasi perhitungan saldo, persentase kategori, serta penyaringan bulanan.
+- **Single Responsibility Principle (`storage/`):** `JSONHandler` khusus menangani serialisasi/deserialisasi disk, sedangkan `CSVExporter` khusus menangani pembuatan file laporan `.csv`.
 
 ---
 
-## Struktur Folder Proyek
+## Struktur Proyek
 
 ```text
 expense-tracker-oop/
+├── .github/
+│   └── workflows/
+│       └── tests.yml             # Konfigurasi CI GitHub Actions untuk unit test
+├── data/
+│   └── transactions.json         # Penyimpanan data transaksi persisten
+├── exports/                      # Direktori hasil ekspor file laporan .csv
 ├── models/
 │   ├── __init__.py
-│   ├── transaction.py    # Class Transaction, Income, dan Expense
-│   └── wallet.py         # Class Wallet untuk manajemen transaksi & saldo
+│   ├── transaction.py            # Base class Transaction serta subclass Income & Expense
+│   └── wallet.py                 # Class Wallet untuk manajemen & analisis transaksi
 ├── storage/
 │   ├── __init__.py
-│   ├── json_handler.py   # Class JSONHandler untuk simpan & muat data JSON
-│   └── csv_exporter.py   # File baru untuk ekspor CSV
-├── data/
-│   └── transactions.json # File penyimpanan data (otomatis dibuat saat aplikasi jalan)
+│   ├── json_handler.py           # Penyimpanan dan pemuatan data format JSON
+│   └── csv_exporter.py           # Ekspor laporan keuangan ke format CSV
 ├── tests/
 │   ├── __init__.py
-│   ├── test_wallet.py          # Menguji logika Transaction & Wallet
-│   ├── test_json_handler.py    # Menguji proses baca/tulis storage JSONHandler
-│   └── test_csv_exporter.py    # Unit test baru untuk CSVExporter
-├── main.py               # Entry point & menu interaktif CLI
-├── .gitignore            # Daftar file/folder yang diabaikan Git
-└── README.md             # Dokumentasi proyek
+│   ├── test_wallet.py            # Pengujian logika bisnis Wallet & Transaction
+│   ├── test_json_handler.py      # Pengujian persistensi & pemulihan JSON
+│   └── test_csv_exporter.py      # Pengujian pembuatan file & validasi ekspor CSV
+├── .gitignore
+├── main.py                       # Entry point & antarmuka menu interaktif CLI
+└── README.md
 ```
 
 ---
