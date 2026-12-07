@@ -80,7 +80,11 @@ expense-tracker-oop/
 
 ## Rencana Pengembangan Selanjutnya
 
+* [x] Pemodelan OOP dasar (Transaction, Income, Expense, Wallet)
 * [x] Menambahkan fitur hapus dan edit transaksi berdasarkan nomor urut.
 * [x] Menambahkan ringkasan persentase pengeluaran terbesar per kategori.
 * [x] Menulis *unit test* menggunakan modul bawaan `unittest`.
 * [x] Menambahkan fitur ekspor laporan keuangan ke format `.csv`.
+* [x] Filter transaksi dan ringkasan laporan bulanan (YYYY-MM)
+* [ ] Fitur batas anggaran bulanan per kategori (BudgetManager)
+* [ ] Pencarian transaksi berdasarkan kata kunci dan edit data transaksi
