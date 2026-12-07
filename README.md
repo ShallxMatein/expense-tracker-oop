@@ -1,6 +1,6 @@
 # Expense Tracker CLI
 
-![Python Unit Tests](https://github.com/USERNAME_GITHUB_ANDA/expense-tracker-oop/actions/workflows/tests.yml/badge.svg)
+![Python Unit Tests](https://github.com/ShallxMatein/expense-tracker-oop/actions/workflows/tests.yml/badge.svg)
 
 Aplikasi pencatat keuangan pribadi berbasis Command Line Interface (CLI) yang dibangun menggunakan Python dengan pendekatan **Object-Oriented Programming (OOP)** modular, persistensi data JSON, pelaporan bulanan, ekspor laporan ke CSV, dan pengujian otomatis (`unittest`).
 
